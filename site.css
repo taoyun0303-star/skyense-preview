@@ -2172,6 +2172,18 @@ body:has(dialog[open]){overflow:hidden}
 .sxPhoto img{display:block;max-height:var(--sxImg);max-width:100%;width:auto;object-fit:contain}
 .sxPhoto span{display:grid;place-items:center;position:absolute;right:9px;bottom:9px;width:35px;height:35px;color:white;background:#061e39bf;border:1px solid #ffffff66;border-radius:3px}
 .sxPhoto:hover span{background:#0a55ac}
+#dialog:has(>.sxPreview){max-width:96vw;max-height:94dvh;background:#0a2036;padding:0;color:#fff}
+#dialog:has(>.sxPreview) .x{top:7px;right:7px;background:transparent}
+.sxPreview{width:min(96vw,1360px)}
+.sxPreview header{padding:0 52px 0 16px;display:flex;align-items:center;gap:12px;min-height:54px}
+.sxPreview strong{font-size:clamp(14px,1.4vw,19px);font-weight:500;overflow-wrap:anywhere}
+.sxScale{display:grid;flex:none;place-items:center;margin-left:auto;width:42px;height:42px;color:white}
+.sxScale svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.sxScale[aria-pressed=true] .sxPlus{display:none}
+.sxViewport{overflow:auto;max-height:calc(90dvh - 54px);overscroll-behavior:contain;scrollbar-color:#6894b8 #0a2036}
+.sxViewport img{display:block;cursor:zoom-in;width:100%;max-height:calc(90dvh - 54px);object-fit:contain}
+.sxViewport.sxZoomed img{width:clamp(1100px,190%,2300px);max-width:none;max-height:none;cursor:zoom-out}
+.sxViewport:focus-visible{outline:2px solid #80c8ff;outline-offset:-2px}
 .sxChooseView{display:flex;justify-content:center;align-items:center;gap:16px;font-size:14px}
 .sxChooseView button{position:relative;line-height:1.5;padding:4px 1px;color:var(--quiet);border-bottom:2px solid transparent}
 .sxChooseView button[aria-pressed=true]{color:var(--sxAccent);border-color:currentColor}
@@ -2217,6 +2229,10 @@ body:has(dialog[open]){overflow:hidden}
 .scheme2 .sxHero{background:#082644}
 .scheme2 .sxBackdrop{width:54%;left:auto;object-position:50% 52%;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
 .scheme2 .sxHero:before{background:linear-gradient(110deg,#061b38 12%,#0c3966f5 42%,#0a2a5311 68%)}
+@media(min-width:761px){
+ .scheme2 .sxBackdrop[src*="assets/open-kitchen.webp"]{object-fit:contain;clip-path:none;background:#112a43;mask-image:linear-gradient(90deg,transparent,#000 17%)}
+ .solutionVisual.art2 img[src*="assets/open-kitchen.webp"]{object-fit:contain;background:#112a43}
+}
 .scheme3{--sxInk:#0d2b4b}
 .scheme3 .sxHero{background:linear-gradient(110deg,#eef4fb,#d8e7f4)}
 .scheme3 .sxHero:before{background:linear-gradient(96deg,#eff6fc 30%,#eef6fce6 44%,transparent 70%)}
